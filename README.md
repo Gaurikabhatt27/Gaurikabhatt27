@@ -11,7 +11,7 @@
 </p>
 
 <p align="center">
-  <img src="assets/projects-header.svg" alt="03 Selected Work — Seven Projects" width="100%">
+  <img src="assets/projects-header.svg" alt="03 Selected Work — Eight Projects" width="100%">
 </p>
 
 <a href="https://github.com/Gaurikabhatt27/Lyra-PC-Assistant-"><img src="assets/project-lyra.svg" alt="LYRA project" width="100%"></a>
@@ -27,6 +27,8 @@
 <a href="https://github.com/Gaurikabhatt27/Heart_Disease_Prediction"><img src="assets/project-heart-disease.svg" alt="Heart Disease Prediction project" width="100%"></a>
 
 <a href="https://github.com/Gaurikabhatt27/Shark-Attack-Data-Analysis-Python-EDA-Project"><img src="assets/project-shark-tank.svg" alt="Shark Tank Analysis project" width="100%"></a>
+
+<a href="https://github.com/Gaurikabhatt27/FORTRESS"><img src="assets/project-fortress.svg" alt="FORTRESS project" width="100%"></a>
 
 <p align="center">
   <img src="assets/toolkit-header.svg" alt="04 Toolkit — The tools I reach for" width="100%">
