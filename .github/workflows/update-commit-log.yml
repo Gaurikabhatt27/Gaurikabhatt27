@@ -2,7 +2,7 @@ name: Update commit log
 
 on:
   schedule:
-    - cron: "*/15 * * * *"
+    - cron: "5 0 * * *"
   workflow_dispatch:
 
 concurrency:
@@ -50,4 +50,5 @@ jobs:
           fi
           git diff --cached --stat
           git commit -m "chore: update GitHub commit log"
+          git pull --rebase origin "${{ github.ref_name }}"
           git push

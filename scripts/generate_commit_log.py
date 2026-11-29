@@ -442,15 +442,22 @@ def staged_publish(outputs):
         shutil.rmtree(staged, ignore_errors=True)
 
 
+def get_date_range(now=None):
+    current = (now or datetime.now(timezone.utc)).astimezone(timezone.utc)
+    end_date = current.date()
+    start_date = end_date - timedelta(days=364)
+    return start_date, end_date
+
+
 def main():
     token = os.environ.get("GITHUB_TOKEN")
     if not token:
         print("GITHUB_TOKEN is unavailable", file=sys.stderr)
         return 1
 
-    end_date = datetime.now(timezone.utc).date() - timedelta(days=1)
-    start_date = end_date - timedelta(days=364)
-    synced_at = datetime.now(timezone.utc).isoformat(
+    now = datetime.now(timezone.utc)
+    start_date, end_date = get_date_range(now)
+    synced_at = now.isoformat(
         timespec="minutes"
     ).replace("+00:00", "Z")
 

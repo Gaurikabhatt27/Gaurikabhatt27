@@ -1,7 +1,7 @@
 import importlib.util
 import unittest
 import xml.etree.ElementTree as ET
-from datetime import date, timedelta
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
 
@@ -69,6 +69,13 @@ class GenerateCommitLogTests(unittest.TestCase):
         self.assertIn(">4<", stats_svg)
         self.assertNotIn("UNAVAILABLE", commit_svg)
         self.assertNotIn("UNAVAILABLE", stats_svg)
+
+    def test_get_date_range_uses_rolling_365_days_ending_today_utc(self):
+        now = datetime(2026, 11, 29, 20, 8, tzinfo=timezone.utc)
+        start_date, end_date = module.get_date_range(now)
+        self.assertEqual(end_date, date(2026, 11, 29))
+        self.assertEqual(start_date, date(2025, 11, 30))
+        self.assertEqual((end_date - start_date).days + 1, 365)
 
 
 if __name__ == "__main__":
